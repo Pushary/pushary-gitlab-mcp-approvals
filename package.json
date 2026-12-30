@@ -1,0 +1,51 @@
+{
+  "name": "@pushary/gitlab-mcp-approvals",
+  "version": "0.1.0",
+  "description": "Answers GitLab MCP's approval webhook from your phone. The agent asks, a person taps yes or no, and silence means no.",
+  "author": "Pushary <business@pushary.com>",
+  "homepage": "https://pushary.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pushary/pushary-gitlab-mcp-approvals.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pushary/pushary-gitlab-mcp-approvals/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pushary-gitlab-mcp-approvals": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "rm -rf dist-test && tsc -p tsconfig.test.json && node --test --test-timeout=20000 dist-test/*.test.js",
+    "clean": "rm -rf dist dist-test",
+    "prepublishOnly": "npm run build && npm run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "pushary",
+    "gitlab",
+    "gitlab-mcp",
+    "mcp",
+    "human-in-the-loop",
+    "tool-approval",
+    "webhook",
+    "ai-agents"
+  ]
+}
